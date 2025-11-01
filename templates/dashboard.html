@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Risk Prediction - AI Health Assistant</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="navbar-container">
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>HealthRisk AI</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#prediction" class="nav-link">Predict</a></li>
+                    <li><a href="#history" class="nav-link">History</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Personalized Healthcare Risk Assessment</h1>
+                <p>Use AI-powered predictions to understand your health risks and receive personalized recommendations</p>
+                <button class="cta-button" onclick="scrollToSection('prediction')">Get Started</button>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-stethoscope"></i>
+            </div>
+        </section>
+
+        <!-- Prediction Section -->
+        <section id="prediction" class="prediction-section">
+            <h2>Health Risk Assessment</h2>
+            <div class="prediction-container">
+                <!-- Input Form -->
+                <div class="form-container">
+                    <h3>Enter Your Health Information</h3>
+                    <form id="predictionForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="age">Age</label>
+                                <input type="number" id="age" name="age" min="1" max="120" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="gender">Gender</label>
+                                <select id="gender" name="gender" required>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bmi">BMI</label>
+                                <input type="number" id="bmi" name="bmi" step="0.1" min="10" max="60" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cholesterol">Cholesterol (mg/dL)</label>
+                                <input type="number" id="cholesterol" name="cholesterol" min="100" max="400" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="systolic_bp">Systolic BP (mmHg)</label>
+                                <input type="number" id="systolic_bp" name="systolic_bp" min="60" max="200" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="diastolic_bp">Diastolic BP (mmHg)</label>
+                                <input type="number" id="diastolic_bp" name="diastolic_bp" min="40" max="130" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="avg_glucose_level">Average Glucose (mg/dL)</label>
+                                <input type="number" id="avg_glucose_level" name="avg_glucose_level" step="0.1" min="40" max="300" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="smoking_status">Smoking Status</label>
+                                <select id="smoking_status" name="smoking_status" required>
+                                    <option value="never smoked">Never Smoked</option>
+                                    <option value="formerly smoked">Formerly Smoked</option>
+                                    <option value="smokes">Currently Smokes</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="physical_activity">Physical Activity</label>
+                                <select id="physical_activity" name="physical_activity" required>
+                                    <option value="Yoga">Yoga</option>
+                                    <option value="Gym">Gym</option>
+                                    <option value="Jogging">Jogging</option>
+                                    <option value="Walking">Walking</option>
+                                    <option value="Meditation">Meditation</option>
+                                    <option value="Cricket">Cricket</option>
+                                    <option value="Football">Football</option>
+                                    <option value="Basketball">Basketball</option>
+                                    <option value="Cycling">Cycling</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="diet_plan">Diet Plan</label>
+                                <select id="diet_plan" name="diet_plan" required>
+                                    <option value="Veg">Vegetarian</option>
+                                    <option value="Non-Veg">Non-Vegetarian</option>
+                                    <option value="Mixed">Mixed</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="stress_level">Stress Level</label>
+                                <select id="stress_level" name="stress_level" required>
+                                    <option value="Low">Low</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="High">High</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="hypertension" name="hypertension">
+                                    Hypertension
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="heart_disease" name="heart_disease">
+                                    Heart Disease
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="submit-btn">Get Prediction</button>
+                    </form>
+                </div>
+
+                <!-- Results Container -->
+                <div class="results-container" id="resultsContainer" style="display:none;">
+                    <div class="results-card">
+                        <div class="result-header">
+                            <h3>Prediction Results</h3>
+                        </div>
+                        <div class="result-disease" id="resultDisease"></div>
+                        <div class="result-probability" id="resultProbability"></div>
+                        <div class="result-separator"></div>
+                        <div class="recommendations">
+                            <h4>Personalized Recommendations</h4>
+                            <ul id="recommendationsList"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section id="history" class="history-section">
+            <h2>Your Prediction History</h2>
+            <div class="history-container" id="historyContainer">
+                <p>Loading...</p>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <h2>About HealthRisk AI</h2>
+            <div class="about-content">
+                <p>HealthRisk AI is an advanced machine learning system designed to help you understand your health risks early. Our model analyzes multiple health parameters including biometric data, lifestyle factors, and medical history to predict potential health risks.</p>
+                <h4>Key Features:</h4>
+                <ul>
+                    <li>Predicts four disease categories: Stroke, Heart Disease, Diabetes, and Normal</li>
+                    <li>Provides personalized health recommendations</li>
+                    <li>Uses advanced XGBoost machine learning algorithms</li>
+                    <li>Privacy-focused with local data processing</li>
+                    <li>Instant results with confidence scores</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 HealthRisk AI. All rights reserved. | Disclaimer: This is a prediction tool and should not replace professional medical advice.</p>
+        </footer>
+    </div>
+
+    <script>
+        const API_BASE = '/api';
+
+        // Handle form submission
+        document.getElementById('predictionForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                age: parseInt(document.getElementById('age').value),
+                gender: document.getElementById('gender').value,
+                bmi: parseFloat(document.getElementById('bmi').value),
+                systolic_bp: parseInt(document.getElementById('systolic_bp').value),
+                diastolic_bp: parseInt(document.getElementById('diastolic_bp').value),
+                avg_glucose_level: parseFloat(document.getElementById('avg_glucose_level').value),
+                cholesterol: parseInt(document.getElementById('cholesterol').value),
+                smoking_status: document.getElementById('smoking_status').value,
+                hypertension: document.getElementById('hypertension').checked ? 1 : 0,
+                heart_disease: document.getElementById('heart_disease').checked ? 1 : 0,
+                physical_activity: document.getElementById('physical_activity').value,
+                diet_plan: document.getElementById('diet_plan').value,
+                stress_level: document.getElementById('stress_level').value
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}/predict/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken')
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    displayResults(data);
+                    loadHistory();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('An error occurred during prediction');
+            }
+        });
+
+        function displayResults(data) {
+            const diseaseEmoji = {
+                'stroke': '🧠',
+                'heart_disease': '❤️',
+                'diabetes': '🍎',
+                'normal': '✅'
+            };
+
+            const diseaseName = {
+                'stroke': 'STROKE RISK',
+                'heart_disease': 'HEART DISEASE RISK',
+                'diabetes': 'DIABETES RISK',
+                'normal': 'NORMAL / HEALTHY'
+            };
+
+            document.getElementById('resultDisease').innerHTML = `
+                <div class="disease-result ${data.disease}">
+                    <div class="disease-emoji">${diseaseEmoji[data.disease] || '⚠️'}</div>
+                    <div class="disease-name">${diseaseName[data.disease]}</div>
+                </div>
+            `;
+
+            document.getElementById('resultProbability').innerHTML = `
+                <div class="probability-bar">
+                    <div class="probability-label">Confidence Level: ${data.probability}%</div>
+                    <div class="progress-container">
+                        <div class="progress-fill" style="width: ${data.probability}%"></div>
+                    </div>
+                </div>
+            `;
+
+            const recList = document.getElementById('recommendationsList');
+            recList.innerHTML = '';
+            data.recommendations.forEach(rec => {
+                const li = document.createElement('li');
+                li.innerHTML = `<i class="fas fa-check-circle"></i> ${rec}`;
+                recList.appendChild(li);
+            });
+
+            document.getElementById('resultsContainer').style.display = 'block';
+            scrollToSection('resultsContainer');
+        }
+
+        async function loadHistory() {
+            try {
+                const response = await fetch(`${API_BASE}/history/`);
+                const data = await response.json();
+                
+                const container = document.getElementById('historyContainer');
+                if (data.length === 0) {
+                    container.innerHTML = '<p>No prediction history yet</p>';
+                    return;
+                }
+
+                let html = '<table class="history-table"><tr><th>Date</th><th>Age</th><th>Gender</th><th>Disease</th><th>Probability</th></tr>';
+                data.forEach(pred => {
+                    html += `<tr>
+                        <td>${pred.created_at}</td>
+                        <td>${pred.age}</td>
+                        <td>${pred.gender}</td>
+                        <td><span class="disease-badge ${pred.disease}">${pred.disease.toUpperCase()}</span></td>
+                        <td>${pred.disease_probability}%</td>
+                    </tr>`;
+                });
+
+                    
+                        
+
+                html += '</table>';
+                container.innerHTML = html;
+            } catch (error) {
+                console.error('Error loading history:', error);
+            }
+        }
+
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        // Load history on page load
+        loadHistory();
+
+
+        document.getElementById('predictionForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = { /* read form input values */};
+
+    const resp = await fetch('/api/predict/', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(formData)
+    });
+    const result = await resp.json();
+
+    if(result.status === 'success'){
+        // Update page elements with result.disease, result.probability etc.
+        alert(`Predicted: ${result.disease} (${result.probability}%)`);
+    } else {
+        alert('Error: ' + result.message);
+    }
+    
+});
+
+    </script>
+</body>
+</html>
